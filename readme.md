@@ -98,16 +98,16 @@ No hace falta instalar un servidor de base de datos: SQLite viene incluido en Py
 **¿Qué es la validación de datos y por qué la hace un QA?**
 Es verificar que los datos cumplan reglas de calidad: que estén completos, que no se repitan, que las relaciones entre tablas sean correctas y que los cálculos cuadren. Un QA la hace porque muchos errores no se ven en la interfaz: una pantalla puede verse bien y aun así mostrar un total mal calculado o un pedido sin cliente.
 
-**¿Cómo encuentras registros huérfanos?**
+**¿Cómo encontre registros huérfanos?**
 Con un `LEFT JOIN` desde la tabla hija hacia la padre, por ejemplo de facturas hacia clientes, y filtrando donde la clave del padre es `NULL`. Esas son las facturas cuyo cliente no existe.
 
 **¿Cuál es la diferencia entre `WHERE` y `HAVING`?**
 `WHERE` filtra filas antes de agrupar. `HAVING` filtra los grupos después de un `GROUP BY`, por eso es el que permite condiciones como `COUNT(*) > 1`.
 
-**¿Por qué usaste `ROUND` al comparar los totales?**
+**¿Por qué use `ROUND` al comparar los totales?**
 Porque los cálculos con decimales pueden dejar diferencias mínimas, como 3.9600000001 contra 3.96. Sin redondear, el test marcaría errores que no existen, es decir, falsos positivos.
 
-**¿Qué harías si una validación fallara?**
+**¿Qué haria si una validación fallara?**
 Primero revisaría que el error no esté en mi consulta. Luego tomaría los registros que devuelve el test como evidencia y documentaría el hallazgo con la regla incumplida, la consulta para reproducirlo, los registros afectados y el impacto en el negocio.
 
 **¿Para qué sirve `conftest.py`?**
